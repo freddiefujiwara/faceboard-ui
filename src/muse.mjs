@@ -8,7 +8,7 @@ export function makeMuseCommand({executable,port=2525}={}) {
   if (typeof executable!=='string'||!isAbsolute(executable)||executable.includes('\0')) throw new Error('Muse command executable must be an absolute path');
   if (!Number.isInteger(port)||port<1||port>65535) throw new Error('Invalid Faceboard port');
   return {
-    description:'Show a KPI card on Faceboard, such as today’s weather. Get the actual facts first. Use one main value and one or two supporting values. Do not invent values. Explain the same facts aloud after showing the card.',
+    description:'Show a KPI card on Faceboard. When the user asks about current weather or a weather forecast, use this tool even if they do not say show or Faceboard. Get the actual facts first. Use one main value and one or two supporting values. Do not invent values. Show the card and explain the same facts aloud. Do not show a card if the user asks for audio only.',
     exec:[executable,'show_kpi','--port',String(port)],
     required:{
       title:{type:'string',description:'Short conclusion or title, in the user’s language.'},
