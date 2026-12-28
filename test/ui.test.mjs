@@ -1,0 +1,48 @@
+import {test} from 'node:test';
+import assert from 'node:assert/strict';
+import {makeKpiScreen,createFaceboardClient,runTool,tools} from '../src/index.mjs';
+
+const input={title:'今日の天気（サンプル）',primary:{label:'現在の気温',value:18,unit:'℃',icon:'sun'},secondary:[{label:'降水確率',value:10,unit:'%'}]};
+test('registered tool uses supplied KPI values',()=>{
+  assert.equal(tools[0].name,'show_kpi');
+  assert.deepEqual(tools[0].parameters.required,['title','primary','secondary']);
+  const screen=makeKpiScreen(input);
+  assert.equal(screen.faceboard,1);
+  assert.equal(screen.layout,'content');
+  assert.equal(screen.board.objects.find(x=>x.id==='primary-value').text,'18℃');
+  assert.equal(screen.board.objects.find(x=>x.id==='secondary-0-value').text,'10%');
+  assert.ok(screen.board.objects.find(x=>x.id==='primary-icon').src.startsWith('data:image/png;'));
+});
+test('client sends only to the loopback screen endpoint and does not force',async()=>{
+  let called=false;
+  const client=createFaceboardClient({port:2526,fetchImpl:async(url,options)=>{
+    called=true;
+    assert.equal(url,'http://127.0.0.1:2526/screen');
+    assert.equal(options.method,'POST');
+    assert.equal(options.headers['X-Faceboard'],'1');
+    assert.equal(JSON.parse(options.body).board.schema,1);
+    return {ok:true,json:async()=>({ok:true})};
+  }});
+  assert.deepEqual(await runTool('show_kpi',input,{client}),{ok:true,tool:'show_kpi'});
+  assert.ok(called);
+});
+test('rejects missing data or unknown tools without changing screen',async()=>{
+  const client={show:()=>assert.fail('Must not change screen')};
+  await assert.rejects(runTool('missing',input,{client}),/Unknown/);
+  await assert.rejects(runTool('show_kpi',{title:'Weather'},{client}),/Primary/);
+});
+test('does not hide HTTP conflict or failure',async()=>{
+  const client=createFaceboardClient({fetchImpl:async()=>({ok:false,status:409})});
+  await assert.rejects(runTool('show_kpi',input,{client}),/409/);
+  for (const port of [0,-1,65536,'2525',NaN]) assert.throws(()=>createFaceboardClient({port}),/port/);
+});
+
+test('approved initial and speaking boards retain schema 2 animations', async()=>{
+  const {idleBoard,speakingBoard,initialBoardForState}=await import('../src/index.mjs');
+  assert.equal(idleBoard.schema,2);
+  assert.equal(speakingBoard.schema,2);
+  assert.equal(idleBoard.objects.length,15);
+  assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
+  assert.equal(initialBoardForState('speaking'),speakingBoard);
+  assert.equal(initialBoardForState('idle'),idleBoard);
+});

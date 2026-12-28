@@ -1,0 +1,37 @@
+{
+  "name": "faceboard-ui",
+  "version": "1.0.0",
+  "description": "Reusable UI tools for Faceboard.",
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "license": "MIT",
+  "exports": {
+    ".": "./src/index.mjs"
+  },
+  "bin": {
+    "faceboard-ui": "./bin/faceboard-ui.mjs"
+  },
+  "files": [
+    "src",
+    "bin",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.mjs",
+    "test:integration": "node --test test/real-faceboard.integration.mjs"
+  },
+  "dependencies": {
+    "board-json-ui": "1.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freddiefujiwara/faceboard-ui.git"
+  },
+  "publishConfig": {
+    "access": "public",
+    "registry": "https://registry.npmjs.org/"
+  }
+}
