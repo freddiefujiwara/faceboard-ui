@@ -1,14 +1,18 @@
 #!/usr/bin/env node
 import { parseArgs } from 'node:util';
-import { createFaceboardClient, runTool, tools } from '../src/index.mjs';
+import { createFaceboardClient, runTool, tools, makeMuseCommand } from '../src/index.mjs';
 
 async function main() {
   const {values,positionals:[command,...rest]}=parseArgs({
-    options:{port:{type:'string',default:'2525'},help:{type:'boolean'}},allowPositionals:true
+    options:{port:{type:'string',default:'2525'},help:{type:'boolean'},exec:{type:'string'}},allowPositionals:true
   });
   if (rest.length) throw new Error('Unexpected arguments');
   if (!command || values.help) {
-    console.log('faceboard-ui tools\nfaceboard-ui show_kpi [--port 2525] < input.json');
+    console.log('faceboard-ui tools\nfaceboard-ui show_kpi [--port 2525] < input.json\nfaceboard-ui muse_command --exec /absolute/path/to/faceboard-ui [--port 2525]');
+    return;
+  }
+  if (command==='muse_command') {
+    console.log(JSON.stringify(makeMuseCommand({executable:values.exec,port:Number(values.port)}),null,2));
     return;
   }
   if (command==='tools') {

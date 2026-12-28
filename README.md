@@ -35,3 +35,20 @@ exports is a separate Faceboard change.
 npm test
 FACEBOARD_BIN=/path/to/faceboard/bin/faceboard.js npm run test:integration
 ```
+
+## Muse on Linux
+
+Use the installed CLI path. First create the command JSON without changing
+your device.
+
+```sh
+faceboard-ui muse_command --exec "$(command -v faceboard-ui)" > faceboard.show_kpi.json
+```
+
+When the device owner is ready, install this JSON as
+`/etc/musegadget/commands.d/faceboard.show_kpi.json` and restart
+the Muse Gadget service. The owner must check the actual service and account.
+The command receives JSON on stdin. It shows the card and returns JSON on
+stdout. The SDK runs the command without a shell.
+
+See the [Muse Gadget SDK Linux guide](https://github.com/meta/muse-gadget-sdk/blob/main/linux/README.md#add-your-own-commands).
