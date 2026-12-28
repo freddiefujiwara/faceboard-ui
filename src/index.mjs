@@ -7,7 +7,7 @@ const primary = { ...metric, properties:{...metric.properties,condition:string,n
 
 export const tools = Object.freeze([{
   name:'show_kpi',
-  description:'Show a KPI card on Faceboard. Use it for weather or other facts the user asks to see. Include only data you already obtained. Do not invent values.',
+  description:'Show a KPI card on Faceboard. When the user asks about current weather or a weather forecast, use this tool even if they do not say show or Faceboard. Get the actual facts first. Use one main value and one or two supporting values. Do not invent values. Show the card and explain the same facts aloud. Do not show a card if the user asks for audio only.',
   parameters:{
     type:'object',additionalProperties:false,required:['title','primary','secondary'],
     properties:{

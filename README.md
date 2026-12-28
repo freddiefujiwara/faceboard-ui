@@ -21,6 +21,10 @@ echo '{"title":"Sample weather","primary":{"label":"Temperature","value":18,"uni
 `faceboard-ui tools` lists the tools and input format.
 A voice provider can register these tools. The voice provider gets the facts
 and speaks. Faceboard UI builds the screen. It calls the local Faceboard server.
+For a weather question such as "What is the weather today?", the voice provider
+should get real weather data, show the card, and explain the same data aloud.
+The user does not need to say "Faceboard". If the user asks for audio only,
+do not show a card.
 
 The Muse command adapter and the real device test are separate steps.
 
