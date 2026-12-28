@@ -15,17 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: "24.24.0"
-      # Temporary prerelease checkout. Use the npm release and npm ci after
-      # Board JSON UI 1.0.0 is published.
-      - uses: actions/checkout@v7
-        with:
-          repository: freddiefujiwara/board-json-ui
-          ref: 2d7bcbcd91cee4a102228e9ad9b9c9a3ed3b2dfd
-          path: board-json-ui-source
-      - run: |
-          cd board-json-ui-source
-          npm pack --pack-destination "$RUNNER_TEMP"
-      - run: npm install --no-save --package-lock=false --ignore-scripts "$RUNNER_TEMP/board-json-ui-1.0.0.tgz"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
       - run: npm install --prefix "$RUNNER_TEMP/faceboard-runtime" --ignore-scripts faceboard@1.0.5
       - run: FACEBOARD_BIN="$RUNNER_TEMP/faceboard-runtime/node_modules/faceboard/bin/faceboard.js" npm run test:integration
