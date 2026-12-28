@@ -1,21 +1,16 @@
-name: Stage faceboard-ui for npm
-# Manual only. Maintainer approves the staged version on npmjs.com.
+name: Publish faceboard-ui to npm
+# Push vMAJOR.MINOR.PATCH after main CI passes.
 on:
-  workflow_dispatch:
-    inputs:
-      version:
-        description: Version to stage (must match package.json)
-        required: true
-        type: string
+  push:
+    tags:
+      - 'v*'
 permissions:
   contents: read
   actions: read
 jobs:
-  stage-publish:
-    if: github.ref == 'refs/heads/main'
+  publish:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    environment: npm-publish
     permissions:
       contents: read
       actions: read
@@ -23,23 +18,24 @@ jobs:
     steps:
       - uses: actions/checkout@v7
         with:
+          fetch-depth: 0
           persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: '24.24.0'
           registry-url: 'https://registry.npmjs.org'
           package-manager-cache: false
+      - name: Verify the tag commit is on main
+        run: git merge-base --is-ancestor HEAD refs/remotes/origin/main
       - name: Require successful main CI for this commit
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           count=$(gh api --method GET "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs" -f head_sha="$GITHUB_SHA" -f event=push -f branch=main --jq '[.workflow_runs[] | select(.conclusion == "success")] | length')
           test "$count" -gt 0
-      - name: Check version and package
-        env:
-          REQUESTED_VERSION: ${{ inputs.version }}
+      - name: Check release tag and package
         run: |
-          node -e 'const p=require("./package.json"); if(p.name!=="faceboard-ui" || p.private || p.version!==process.env.REQUESTED_VERSION || !/^\d+\.\d+\.\d+$/.test(p.version)) throw Error("Wrong package or version")'
+          node -e 'const p=require("./package.json"); if(p.name!=="faceboard-ui" || p.private || "v"+p.version!==process.env.GITHUB_REF_NAME || !/^\d+\.\d+\.\d+$/.test(p.version)) throw Error("Wrong package or version")'
           node -e 'const v=require("node:child_process").execSync("npm --version").toString().trim().split(".").map(Number); if(v[0]<11 || (v[0]===11 && v[1]<15)) throw Error("npm >= 11.15 is required")'
       - run: npm ci --ignore-scripts --no-audit --no-fund
       - run: npm test
@@ -56,6 +52,5 @@ jobs:
           npm install --omit=dev --ignore-scripts "$RUNNER_TEMP/$PACKAGE_FILE"
           node --input-type=module -e 'import {makeMuseCommand} from "faceboard-ui"; if(!makeMuseCommand({executable:"/usr/bin/faceboard-ui"}).description) process.exit(1)'
           test ! -d node_modules/node-llama-cpp
-      - name: Stage using trusted publishing
-        run: npm stage publish "$PACKAGE_FILE" --access public --ignore-scripts
-      - run: echo "Review and approve the staged version on npmjs.com with 2FA."
+      - name: Publish using trusted publishing
+        run: npm publish "$PACKAGE_FILE" --access public --ignore-scripts

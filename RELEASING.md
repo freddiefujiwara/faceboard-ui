@@ -1,16 +1,15 @@
 # Release faceboard-ui
 
 1. Merge the release PR and wait for green main CI.
-2. Set the package version for the next release.
-3. In npm package settings, add a GitHub trusted publisher:
+2. Set the next package version. Merge and check CI again.
+3. Just before the first CI release, add a GitHub trusted publisher in npm package settings:
    - Owner: freddiefujiwara
    - Repository: faceboard-ui
    - Workflow: publish.yml
-   - Environment: npm-publish
-   - Allow staging only.
-4. In GitHub Actions, run the publish workflow on main with the same version.
-5. Review the staged package on npmjs.com and approve with 2FA.
-6. Check the registry version and install it in a clean directory.
+   - Environment: leave blank.
+   - Allow npm publish.
+4. Push the matching version tag, for example v1.0.1, at the green main commit.
+5. The publish workflow checks main CI, the tag, tests and the packed package, then publishes directly.
+6. Check the new registry version and install it in a clean directory.
 
-Do not publish on a PR or ordinary merge. No npm token is required in GitHub.
-Do not stage a version that has already been published.
+No npm token is required in GitHub. The new trusted publisher must complete its first publish within two days. Never tag an already published version.
