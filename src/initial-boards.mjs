@@ -319,33 +319,203 @@ export const idleBoard = {
         ]
       ],
       "animation": {
-        "durationMs": 2600,
+        "durationMs": 5200,
         "iterations": "infinite",
         "keyframes": [
           {
             "t": 0,
             "scaleX": 1,
-            "scaleY": 0.82
+            "scaleY": 0.76,
+            "opacity": 1
           },
           {
-            "t": 850,
-            "scaleX": 0.96,
-            "scaleY": 1.04
+            "t": 380,
+            "scaleX": 0.88,
+            "scaleY": 1.15,
+            "opacity": 1
           },
           {
-            "t": 1250,
-            "scaleX": 1.02,
-            "scaleY": 0.84
+            "t": 780,
+            "scaleX": 1.08,
+            "scaleY": 0.58,
+            "opacity": 1
+          },
+          {
+            "t": 1200,
+            "scaleX": 0.9,
+            "scaleY": 1.22,
+            "opacity": 1
           },
           {
             "t": 1650,
-            "scaleX": 0.97,
-            "scaleY": 0.99
+            "scaleX": 1,
+            "scaleY": 0.85,
+            "opacity": 1
           },
           {
-            "t": 2600,
+            "t": 2100,
+            "scaleX": 0.86,
+            "scaleY": 1.14,
+            "opacity": 1
+          },
+          {
+            "t": 2500,
+            "scaleX": 1.02,
+            "scaleY": 0.72,
+            "opacity": 1
+          },
+          {
+            "t": 2780,
+            "scaleX": 0.91,
+            "scaleY": 0.64,
+            "opacity": 1
+          },
+          {
+            "t": 2980,
+            "scaleX": 0.87,
+            "scaleY": 0.55,
+            "opacity": 0
+          },
+          {
+            "t": 3260,
+            "scaleX": 0.87,
+            "scaleY": 0.55,
+            "opacity": 0
+          },
+          {
+            "t": 3480,
+            "scaleX": 0.87,
+            "scaleY": 0.55,
+            "opacity": 0
+          },
+          {
+            "t": 3680,
+            "scaleX": 0.91,
+            "scaleY": 0.78,
+            "opacity": 1
+          },
+          {
+            "t": 4080,
+            "scaleX": 1.05,
+            "scaleY": 0.69,
+            "opacity": 1
+          },
+          {
+            "t": 4600,
+            "scaleX": 0.9,
+            "scaleY": 1.05,
+            "opacity": 1
+          },
+          {
+            "t": 5200,
             "scaleX": 1,
-            "scaleY": 0.82
+            "scaleY": 0.76,
+            "opacity": 1
+          }
+        ]
+      }
+    },
+    {
+      "id": "sleep-open-mouth",
+      "type": "ellipse",
+      "x": 583,
+      "y": 303,
+      "w": 34,
+      "h": 18,
+      "color": "#526C7E",
+      "animation": {
+        "durationMs": 5200,
+        "iterations": "infinite",
+        "keyframes": [
+          {
+            "t": 0,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 380,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 780,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 1200,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 1650,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 2100,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 2500,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 2780,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 2980,
+            "scaleX": 1,
+            "scaleY": 0.62,
+            "opacity": 1
+          },
+          {
+            "t": 3260,
+            "scaleX": 1,
+            "scaleY": 1,
+            "opacity": 1
+          },
+          {
+            "t": 3480,
+            "scaleX": 1,
+            "scaleY": 0.7,
+            "opacity": 1
+          },
+          {
+            "t": 3680,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 4080,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 4600,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
+          },
+          {
+            "t": 5200,
+            "scaleX": 1,
+            "scaleY": 0.5,
+            "opacity": 0
           }
         ]
       }
