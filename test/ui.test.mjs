@@ -52,6 +52,8 @@ test('idle face sleeps and speaking face retains schema 2 animations', async()=>
   assert.equal(idleBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
   assert.equal(disconnectedBoard.objects.find(o=>o.id==='mouth').animation,undefined);
   const sleepMouth=idleBoard.objects.find(o=>o.id==='mouth');
+  assert.equal(sleepMouth.w,54);
+  assert.equal(sleepMouth.h,20);
   const openMouth=idleBoard.objects.find(o=>o.id==='sleep-open-mouth');
   assert.equal(openMouth.type,'ellipse');
   assert.ok(openMouth.w<speakingBoard.objects.find(o=>o.id==='mouth').w);
