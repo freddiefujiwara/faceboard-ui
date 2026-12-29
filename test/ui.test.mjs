@@ -38,13 +38,17 @@ test('does not hide HTTP conflict or failure',async()=>{
 });
 
 test('approved initial and speaking boards retain schema 2 animations', async()=>{
-  const {idleBoard,speakingBoard,initialBoardForState}=await import('../src/index.mjs');
+  const {idleBoard,speakingBoard,disconnectedBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,16);
+  assert.equal(idleBoard.objects.length,19);
   assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
+  assert.equal(initialBoardForState('idle',false),disconnectedBoard);
+  assert.equal(initialBoardForState('speaking',false),disconnectedBoard);
+  assert.deepEqual(disconnectedBoard.objects.map(o=>o.id),['background','surface','halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
+  assert.ok(disconnectedBoard.objects.every(o=>o.type!=='text'&&o.type!=='image'));
 });
 
 test('default client sends a valid card to the default loopback port',async t=>{
@@ -61,7 +65,7 @@ test('default client sends a valid card to the default loopback port',async t=>{
 test('public browser export is the same standalone board module',async()=>{
   const publicBoards=await import('faceboard-ui/initial-boards');
   const root=await import('faceboard-ui');
-  for(const key of ['idleBoard','speakingBoard','speakingAvatarBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
+  for(const key of ['idleBoard','speakingBoard','speakingAvatarBoard','disconnectedBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
 });
 
 test('speaking avatar uses the approved face, not a second design',async()=>{
@@ -79,16 +83,30 @@ test('speaking avatar uses the approved face, not a second design',async()=>{
   assert.equal(speakingAvatarBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
 });
 
-test('idle board tells the user to press the mic button, with a curved arrow',async()=>{
+test('idle board labels the volume and mic buttons, with curved arrows',async()=>{
   const {idleBoard,speakingBoard}=await import('../src/initial-boards.mjs');
   const headline=idleBoard.objects.find(o=>o.id==='headline');
-  assert.equal(headline.text,'マイクボタンを押してください');
-  assert.equal(headline.x,337);
-  assert.equal(headline.w,571);
+  assert.equal(headline.text,'音量ボタンを押すかマイクボタンを押してください');
+  assert.deepEqual([headline.x,headline.y,headline.w,headline.h],[227,510,746,33]);
   assert.equal(idleBoard.objects.find(o=>o.id==='hint').text,'押してから「今日の予定は？」と聞いてみてください');
   const arrow=idleBoard.objects.find(o=>o.id==='mic-arrow');
   assert.equal(arrow.type,'image');
   assert.deepEqual([arrow.x,arrow.y,arrow.w,arrow.h],[980,470,150,150]);
   assert.ok(arrow.src.startsWith('data:image/png;base64,'));
+  const volumeArrow=idleBoard.objects.find(o=>o.id==='volume-arrow');
+  assert.equal(volumeArrow.type,'image');
+  assert.deepEqual([volumeArrow.x,volumeArrow.y,volumeArrow.w,volumeArrow.h],[265,110,150,150]);
+  assert.ok(volumeArrow.src.startsWith('data:image/png;base64,'));
+  assert.notEqual(volumeArrow.src,arrow.src);
+  const volumeLabel=idleBoard.objects.find(o=>o.id==='volume-label');
+  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',300,94,200,24,'#446C89','+/-音量ボタン']);
+  const micLabel=idleBoard.objects.find(o=>o.id==='mic-label');
+  assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1048,628,140,24,'#446C89','マイク']);
+  for(const a of [arrow,volumeArrow]){
+    const png=Buffer.from(a.src.split(',')[1],'base64');
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[600,600]);
+  }
   assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
+  assert.equal(speakingBoard.objects.find(o=>o.id==='headline').text,'お話ししています');
+  assert.equal(speakingBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
 });
