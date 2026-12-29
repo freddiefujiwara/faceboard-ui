@@ -41,7 +41,8 @@ test('idle face sleeps and speaking face retains schema 2 animations', async()=>
   const {idleBoard,speakingBoard,disconnectedBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,20);
+  assert.equal(idleBoard.objects.length,18);
+  assert.equal(idleBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
   for(const id of ['left-eye','right-eye']){
     const eye=idleBoard.objects.find(o=>o.id===id);
     assert.equal(eye.type,'polygon');assert.equal(eye.animation,undefined);
