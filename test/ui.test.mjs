@@ -37,12 +37,19 @@ test('does not hide HTTP conflict or failure',async()=>{
   for (const port of [0,-1,65536,'2525',NaN]) assert.throws(()=>createFaceboardClient({port}),/port/);
 });
 
-test('approved initial and speaking boards retain schema 2 animations', async()=>{
+test('idle face sleeps and speaking face retains schema 2 animations', async()=>{
   const {idleBoard,speakingBoard,disconnectedBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,19);
-  assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
+  assert.equal(idleBoard.objects.length,20);
+  for(const id of ['left-eye','right-eye']){
+    const eye=idleBoard.objects.find(o=>o.id===id);
+    assert.equal(eye.type,'polygon');assert.equal(eye.animation,undefined);
+    assert.ok(speakingBoard.objects.find(o=>o.id===id).animation);
+  }
+  assert.equal(idleBoard.objects.find(o=>o.id==='sleep-zzz').text,'Zzz');
+  assert.equal(speakingBoard.objects.some(o=>o.id==='sleep-zzz'),false);
+  assert.equal(disconnectedBoard.objects.some(o=>o.id==='sleep-zzz'),false);
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
   assert.equal(initialBoardForState('idle',false),disconnectedBoard);
