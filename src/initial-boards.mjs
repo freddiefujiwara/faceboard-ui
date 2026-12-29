@@ -34,25 +34,6 @@ export const idleBoard = {
       "text": "Faceboard"
     },
     {
-      "id": "state-dot",
-      "type": "ellipse",
-      "x": 985,
-      "y": 72,
-      "w": 13,
-      "h": 13,
-      "color": "#6C899B"
-    },
-    {
-      "id": "state",
-      "type": "text",
-      "x": 1009,
-      "y": 61,
-      "w": 130,
-      "h": 23,
-      "color": "#526D7D",
-      "text": "待機中"
-    },
-    {
       "id": "halo",
       "type": "ellipse",
       "x": 422,
@@ -336,7 +317,38 @@ export const idleBoard = {
           0.0625,
           0.3360722576129026
         ]
-      ]
+      ],
+      "animation": {
+        "durationMs": 2600,
+        "iterations": "infinite",
+        "keyframes": [
+          {
+            "t": 0,
+            "scaleX": 1,
+            "scaleY": 0.82
+          },
+          {
+            "t": 850,
+            "scaleX": 0.96,
+            "scaleY": 1.04
+          },
+          {
+            "t": 1250,
+            "scaleX": 1.02,
+            "scaleY": 0.84
+          },
+          {
+            "t": 1650,
+            "scaleX": 0.97,
+            "scaleY": 0.99
+          },
+          {
+            "t": 2600,
+            "scaleX": 1,
+            "scaleY": 0.82
+          }
+        ]
+      }
     },
     {
       "id": "sleep-zzz",
@@ -356,7 +368,7 @@ export const idleBoard = {
       "w": 746,
       "h": 33,
       "color": "#314D60",
-      "text": "音量ボタンを押すかマイクボタンを押してください"
+      "text": "音量ボタンかマイクボタンで起こしてください"
     },
     {
       "id": "hint",
@@ -366,7 +378,7 @@ export const idleBoard = {
       "w": 527,
       "h": 21,
       "color": "#526D7D",
-      "text": "押してから「今日の予定は？」と聞いてみてください"
+      "text": "起きたら「今日の予定は？」と聞いてみてください"
     },
     {
       "id": "mic-arrow",
@@ -730,26 +742,6 @@ export const speakingBoard = {
           }
         ]
       }
-    },
-    {
-      "id": "headline",
-      "type": "text",
-      "x": 468,
-      "y": 510,
-      "w": 308,
-      "h": 33,
-      "color": "#314D60",
-      "text": "お話ししています"
-    },
-    {
-      "id": "hint",
-      "type": "text",
-      "x": 443,
-      "y": 563,
-      "w": 359,
-      "h": 21,
-      "color": "#526D7D",
-      "text": "そのままお話しください"
     }
   ]
 };
@@ -759,7 +751,11 @@ export const speakingBoard = {
 const faceOnlyIds=new Set(['background','surface','halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
 export const disconnectedBoard={
   schema:2,demo:true,orientation:'landscape',
-  objects:idleBoard.objects.filter(object=>faceOnlyIds.has(object.id))
+  objects:idleBoard.objects.filter(object=>faceOnlyIds.has(object.id)).map(object=>{
+    if(object.id!=='mouth')return object;
+    const {animation,...closed}=object;
+    return closed;
+  })
 };
 export function initialBoardForState(state,connected=true) {
   if(!connected)return disconnectedBoard;
