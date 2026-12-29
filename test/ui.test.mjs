@@ -48,6 +48,8 @@ test('idle face sleeps and speaking face retains schema 2 animations', async()=>
     assert.ok(speakingBoard.objects.find(o=>o.id===id).animation);
   }
   assert.equal(idleBoard.objects.find(o=>o.id==='sleep-zzz').text,'Zzz');
+  assert.equal(idleBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
+  assert.equal(disconnectedBoard.objects.find(o=>o.id==='mouth').animation,undefined);
   assert.equal(speakingBoard.objects.some(o=>o.id==='sleep-zzz'),false);
   assert.equal(disconnectedBoard.objects.some(o=>o.id==='sleep-zzz'),false);
   assert.equal(initialBoardForState('speaking'),speakingBoard);
@@ -93,9 +95,9 @@ test('speaking avatar uses the approved face, not a second design',async()=>{
 test('idle board labels the volume and mic buttons, with curved arrows',async()=>{
   const {idleBoard,speakingBoard}=await import('../src/initial-boards.mjs');
   const headline=idleBoard.objects.find(o=>o.id==='headline');
-  assert.equal(headline.text,'音量ボタンを押すかマイクボタンを押してください');
+  assert.equal(headline.text,'音量ボタンかマイクボタンで起こしてください');
   assert.deepEqual([headline.x,headline.y,headline.w,headline.h],[227,510,746,33]);
-  assert.equal(idleBoard.objects.find(o=>o.id==='hint').text,'押してから「今日の予定は？」と聞いてみてください');
+  assert.equal(idleBoard.objects.find(o=>o.id==='hint').text,'起こしてから「今日の予定は？」と聞いてみてください');
   const arrow=idleBoard.objects.find(o=>o.id==='mic-arrow');
   assert.equal(arrow.type,'image');
   assert.deepEqual([arrow.x,arrow.y,arrow.w,arrow.h],[980,470,150,150]);
