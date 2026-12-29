@@ -41,7 +41,7 @@ test('idle face sleeps and speaking face retains schema 2 animations', async()=>
   const {idleBoard,speakingBoard,disconnectedBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,18);
+  assert.equal(idleBoard.objects.length,19);
   assert.equal(idleBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
   for(const id of ['left-eye','right-eye']){
     const eye=idleBoard.objects.find(o=>o.id===id);
@@ -51,6 +51,20 @@ test('idle face sleeps and speaking face retains schema 2 animations', async()=>
   assert.equal(idleBoard.objects.find(o=>o.id==='sleep-zzz').text,'Zzz');
   assert.equal(idleBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
   assert.equal(disconnectedBoard.objects.find(o=>o.id==='mouth').animation,undefined);
+  const sleepMouth=idleBoard.objects.find(o=>o.id==='mouth');
+  const openMouth=idleBoard.objects.find(o=>o.id==='sleep-open-mouth');
+  assert.equal(openMouth.type,'ellipse');
+  assert.ok(openMouth.w<speakingBoard.objects.find(o=>o.id==='mouth').w);
+  assert.equal(openMouth.animation.durationMs,sleepMouth.animation.durationMs);
+  assert.equal(openMouth.animation.keyframes[0].opacity,0);
+  assert.ok(openMouth.animation.keyframes.some(k=>k.opacity===1));
+  assert.ok(sleepMouth.animation.keyframes.some(k=>k.scaleY<0.7));
+  for(const [i,frame] of openMouth.animation.keyframes.entries()){
+    assert.equal(frame.t,sleepMouth.animation.keyframes[i].t);
+    assert.equal(frame.opacity+sleepMouth.animation.keyframes[i].opacity,1);
+  }
+  assert.equal(disconnectedBoard.objects.some(o=>o.id==='sleep-open-mouth'),false);
+  assert.equal(speakingBoard.objects.some(o=>o.id==='sleep-open-mouth'),false);
   assert.equal(speakingBoard.objects.some(o=>o.id==='sleep-zzz'),false);
   assert.equal(disconnectedBoard.objects.some(o=>o.id==='sleep-zzz'),false);
   assert.equal(initialBoardForState('speaking'),speakingBoard);
