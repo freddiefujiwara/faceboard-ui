@@ -34,25 +34,6 @@ export const idleBoard = {
       "text": "Faceboard"
     },
     {
-      "id": "state-dot",
-      "type": "ellipse",
-      "x": 985,
-      "y": 72,
-      "w": 13,
-      "h": 13,
-      "color": "#6C899B"
-    },
-    {
-      "id": "state",
-      "type": "text",
-      "x": 1009,
-      "y": 61,
-      "w": 130,
-      "h": 23,
-      "color": "#526D7D",
-      "text": "待機中"
-    },
-    {
       "id": "halo",
       "type": "ellipse",
       "x": 422,
