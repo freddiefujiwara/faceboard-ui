@@ -41,7 +41,7 @@ test('approved initial and speaking boards retain schema 2 animations', async()=
   const {idleBoard,speakingBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,16);
+  assert.equal(idleBoard.objects.length,19);
   assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
@@ -79,16 +79,24 @@ test('speaking avatar uses the approved face, not a second design',async()=>{
   assert.equal(speakingAvatarBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
 });
 
-test('idle board tells the user to press the mic button, with a curved arrow',async()=>{
+test('idle board labels the volume and mic buttons, with curved arrows',async()=>{
   const {idleBoard,speakingBoard}=await import('../src/initial-boards.mjs');
   const headline=idleBoard.objects.find(o=>o.id==='headline');
-  assert.equal(headline.text,'マイクボタンを押してください');
-  assert.equal(headline.x,337);
-  assert.equal(headline.w,571);
+  assert.equal(headline.text,'音量ボタンを押すかマイクボタンを押してください');
+  assert.deepEqual([headline.x,headline.y,headline.w,headline.h],[227,510,746,33]);
   assert.equal(idleBoard.objects.find(o=>o.id==='hint').text,'押してから「今日の予定は？」と聞いてみてください');
   const arrow=idleBoard.objects.find(o=>o.id==='mic-arrow');
   assert.equal(arrow.type,'image');
   assert.deepEqual([arrow.x,arrow.y,arrow.w,arrow.h],[980,470,150,150]);
   assert.ok(arrow.src.startsWith('data:image/png;base64,'));
+  const volumeArrow=idleBoard.objects.find(o=>o.id==='volume-arrow');
+  assert.equal(volumeArrow.type,'image');
+  assert.deepEqual([volumeArrow.x,volumeArrow.y,volumeArrow.w,volumeArrow.h],[70,470,150,150]);
+  assert.ok(volumeArrow.src.startsWith('data:image/png;base64,'));
+  assert.notEqual(volumeArrow.src,arrow.src);
+  const volumeLabel=idleBoard.objects.find(o=>o.id==='volume-label');
+  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',60,628,140,24,'#446C89','音量ボタン']);
+  const micLabel=idleBoard.objects.find(o=>o.id==='mic-label');
+  assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1000,628,140,24,'#446C89','マイク']);
   assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
 });
