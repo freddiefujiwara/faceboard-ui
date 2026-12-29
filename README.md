@@ -33,6 +33,14 @@ The approved Faceboard idle and speaking boards are also available as
 The renderer stays in Faceboard. Moving the startup renderer to use these
 exports is a separate Faceboard change.
 
+The browser can import the boards from `faceboard-ui/initial-boards`. This
+module has no Node.js dependencies. Keep the export and the file
+`src/initial-boards.mjs` in all 1.x releases. Keep `idleBoard`,
+`speakingBoard` and `initialBoardForState` compatible.
+
+Use `npm test` to check all source files and the CLI. All line, branch and
+function coverage must be 100%.
+
 ## Tests
 
 ```sh

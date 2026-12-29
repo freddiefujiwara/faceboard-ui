@@ -8,7 +8,8 @@
   },
   "license": "MIT",
   "exports": {
-    ".": "./src/index.mjs"
+    ".": "./src/index.mjs",
+    "./initial-boards": "./src/initial-boards.mjs"
   },
   "bin": {
     "faceboard-ui": "./bin/faceboard-ui.mjs"
@@ -20,7 +21,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "test": "node --test test/*.test.mjs",
+    "test": "node --test --experimental-test-coverage --test-coverage-include='src/*.mjs' --test-coverage-include='bin/*.mjs' --test-coverage-lines=100 --test-coverage-branches=100 --test-coverage-functions=100 test/*.test.mjs",
     "test:integration": "node --test test/real-faceboard.integration.mjs"
   },
   "dependencies": {

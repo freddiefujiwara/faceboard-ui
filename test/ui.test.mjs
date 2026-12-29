@@ -46,3 +46,20 @@ test('approved initial and speaking boards retain schema 2 animations', async()=
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
 });
+
+test('default client sends a valid card to the default loopback port',async t=>{
+  const mock=t.mock.method(globalThis,'fetch',async(url,options)=>{
+    assert.equal(url,'http://127.0.0.1:2525/screen');
+    assert.equal(JSON.parse(options.body).board.schema,1);
+    return {ok:true,json:async()=>({ok:true})};
+  });
+  assert.deepEqual(await runTool('show_kpi',input),{ok:true,tool:'show_kpi'});
+  assert.equal(mock.mock.callCount(),1);
+  assert.throws(()=>createFaceboardClient({fetchImpl:null}),/fetch implementation/);
+});
+
+test('public browser export is the same standalone board module',async()=>{
+  const publicBoards=await import('faceboard-ui/initial-boards');
+  const root=await import('faceboard-ui');
+  for(const key of ['idleBoard','speakingBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
+});
