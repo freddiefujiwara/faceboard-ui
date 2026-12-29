@@ -1,6 +1,6 @@
 {
   "name": "faceboard-ui",
-  "version": "1.0.2",
+  "version": "1.0.3",
   "description": "Reusable UI tools for Faceboard.",
   "type": "module",
   "engines": {
