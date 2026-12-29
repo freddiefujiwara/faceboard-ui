@@ -115,7 +115,6 @@ test('idle board labels the volume and mic buttons, with curved arrows',async()=
     const png=Buffer.from(a.src.split(',')[1],'base64');
     assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[600,600]);
   }
-  assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
-  assert.equal(speakingBoard.objects.find(o=>o.id==='headline').text,'お話ししています');
+  assert.equal(speakingBoard.objects.some(o=>o.id==='hint'||o.id==='headline'),false);
   assert.equal(speakingBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
 });
