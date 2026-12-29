@@ -761,26 +761,6 @@ export const speakingBoard = {
           }
         ]
       }
-    },
-    {
-      "id": "headline",
-      "type": "text",
-      "x": 468,
-      "y": 510,
-      "w": 308,
-      "h": 33,
-      "color": "#314D60",
-      "text": "お話ししています"
-    },
-    {
-      "id": "hint",
-      "type": "text",
-      "x": 443,
-      "y": 563,
-      "w": 359,
-      "h": 21,
-      "color": "#526D7D",
-      "text": "そのままお話しください"
     }
   ]
 };
