@@ -24,7 +24,7 @@
     "test:integration": "node --test test/real-faceboard.integration.mjs"
   },
   "dependencies": {
-    "board-json-ui": "1.0.0"
+    "board-json-ui": "^1.0.1"
   },
   "repository": {
     "type": "git",
