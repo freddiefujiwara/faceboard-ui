@@ -38,6 +38,10 @@ module has no Node.js dependencies. Keep the export and the file
 `src/initial-boards.mjs` in all 1.x releases. Keep `idleBoard`,
 `speakingBoard` and `initialBoardForState` compatible.
 
+Use `speakingAvatarBoard` for a small speaking face. It has the same face
+and animation as the full-screen design. It has no text or background. The
+host draws it on a transparent canvas.
+
 Use `npm test` to check all source files and the CLI. All line, branch and
 function coverage must be 100%.
 
