@@ -102,5 +102,11 @@ test('idle board labels the volume and mic buttons, with curved arrows',async()=
   assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',20,628,200,24,'#446C89','+/-音量ボタン']);
   const micLabel=idleBoard.objects.find(o=>o.id==='mic-label');
   assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1048,628,140,24,'#446C89','マイク']);
+  for(const a of [arrow,volumeArrow]){
+    const png=Buffer.from(a.src.split(',')[1],'base64');
+    assert.deepEqual([png.readUInt32BE(16),png.readUInt32BE(20)],[600,600]);
+  }
   assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
+  assert.equal(speakingBoard.objects.find(o=>o.id==='headline').text,'お話ししています');
+  assert.equal(speakingBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
 });
