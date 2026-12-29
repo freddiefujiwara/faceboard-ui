@@ -696,3 +696,13 @@ export function initialBoardForState(state) {
   return state === 'speaking' ? speakingBoard : idleBoard;
 }
 
+
+// Reuse the approved face without its text or full-screen background.
+// Scale the face into a small landscape board with a transparent host.
+const avatarIds=new Set(['halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
+export const speakingAvatarBoard={
+  schema:2,demo:true,orientation:'landscape',
+  objects:speakingBoard.objects.filter(object=>avatarIds.has(object.id)).map(object=>({
+    ...object,x:(object.x-600)*1.6+600,y:(object.y-293)*1.6+337.5,w:object.w*1.6,h:object.h*1.6
+  }))
+};

@@ -61,5 +61,20 @@ test('default client sends a valid card to the default loopback port',async t=>{
 test('public browser export is the same standalone board module',async()=>{
   const publicBoards=await import('faceboard-ui/initial-boards');
   const root=await import('faceboard-ui');
-  for(const key of ['idleBoard','speakingBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
+  for(const key of ['idleBoard','speakingBoard','speakingAvatarBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
+});
+
+test('speaking avatar uses the approved face, not a second design',async()=>{
+  const {speakingAvatarBoard,speakingBoard}=await import('faceboard-ui/initial-boards');
+  assert.equal(speakingAvatarBoard.schema,2);
+  assert.equal(speakingAvatarBoard.demo,true);
+  assert.equal(speakingAvatarBoard.orientation,'landscape');
+  assert.deepEqual(speakingAvatarBoard.objects.map(o=>o.id),['halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
+  for(const object of speakingAvatarBoard.objects){
+    const source=speakingBoard.objects.find(o=>o.id===object.id);
+    assert.equal(object.color,source.color);
+    assert.deepEqual(object.animation,source.animation);
+    assert.ok(object.x>=0&&object.y>=0&&object.x+object.w<=1200&&object.y+object.h<=675);
+  }
+  assert.equal(speakingAvatarBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
 });
