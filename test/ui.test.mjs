@@ -38,13 +38,17 @@ test('does not hide HTTP conflict or failure',async()=>{
 });
 
 test('approved initial and speaking boards retain schema 2 animations', async()=>{
-  const {idleBoard,speakingBoard,initialBoardForState}=await import('../src/index.mjs');
+  const {idleBoard,speakingBoard,disconnectedBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
   assert.equal(idleBoard.objects.length,19);
   assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
+  assert.equal(initialBoardForState('idle',false),disconnectedBoard);
+  assert.equal(initialBoardForState('speaking',false),disconnectedBoard);
+  assert.deepEqual(disconnectedBoard.objects.map(o=>o.id),['background','surface','halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
+  assert.ok(disconnectedBoard.objects.every(o=>o.type!=='text'&&o.type!=='image'));
 });
 
 test('default client sends a valid card to the default loopback port',async t=>{
@@ -61,7 +65,7 @@ test('default client sends a valid card to the default loopback port',async t=>{
 test('public browser export is the same standalone board module',async()=>{
   const publicBoards=await import('faceboard-ui/initial-boards');
   const root=await import('faceboard-ui');
-  for(const key of ['idleBoard','speakingBoard','speakingAvatarBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
+  for(const key of ['idleBoard','speakingBoard','speakingAvatarBoard','disconnectedBoard','initialBoardForState']) assert.equal(publicBoards[key],root[key]);
 });
 
 test('speaking avatar uses the approved face, not a second design',async()=>{
@@ -95,8 +99,8 @@ test('idle board labels the volume and mic buttons, with curved arrows',async()=
   assert.ok(volumeArrow.src.startsWith('data:image/png;base64,'));
   assert.notEqual(volumeArrow.src,arrow.src);
   const volumeLabel=idleBoard.objects.find(o=>o.id==='volume-label');
-  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',60,628,140,24,'#446C89','音量ボタン']);
+  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',20,628,200,24,'#446C89','+/-音量ボタン']);
   const micLabel=idleBoard.objects.find(o=>o.id==='mic-label');
-  assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1000,628,140,24,'#446C89','マイク']);
+  assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1048,628,140,24,'#446C89','マイク']);
   assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
 });

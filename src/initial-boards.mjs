@@ -347,17 +347,17 @@ export const idleBoard = {
     {
       "id": "volume-label",
       "type": "text",
-      "x": 60,
+      "x": 20,
       "y": 628,
-      "w": 140,
+      "w": 200,
       "h": 24,
       "color": "#446C89",
-      "text": "音量ボタン"
+      "text": "+/-音量ボタン"
     },
     {
       "id": "mic-label",
       "type": "text",
-      "x": 1000,
+      "x": 1048,
       "y": 628,
       "w": 140,
       "h": 24,
@@ -730,7 +730,16 @@ export const speakingBoard = {
     }
   ]
 };
-export function initialBoardForState(state) {
+// Disconnected: face only, no wording, arrows or labels. Connection is
+// decided by the host (Faceboard's EventSource: a screen event means
+// connected, an error or no screen yet means disconnected).
+const faceOnlyIds=new Set(['background','surface','halo','shadow','face','left-eye','right-eye','left-cheek','right-cheek','mouth']);
+export const disconnectedBoard={
+  schema:2,demo:true,orientation:'landscape',
+  objects:idleBoard.objects.filter(object=>faceOnlyIds.has(object.id))
+};
+export function initialBoardForState(state,connected=true) {
+  if(!connected)return disconnectedBoard;
   return state === 'speaking' ? speakingBoard : idleBoard;
 }
 

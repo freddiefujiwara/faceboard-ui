@@ -46,6 +46,6 @@ export async function runTool(name,input,{client=createFaceboardClient()}={}) {
   return {ok:true,tool:name};
 }
 
-export {idleBoard,speakingBoard,speakingAvatarBoard,initialBoardForState} from './initial-boards.mjs';
+export {idleBoard,speakingBoard,speakingAvatarBoard,disconnectedBoard,initialBoardForState} from './initial-boards.mjs';
 
 export {museCommandName,makeMuseCommand} from './muse.mjs';
