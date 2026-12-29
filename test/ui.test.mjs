@@ -95,11 +95,11 @@ test('idle board labels the volume and mic buttons, with curved arrows',async()=
   assert.ok(arrow.src.startsWith('data:image/png;base64,'));
   const volumeArrow=idleBoard.objects.find(o=>o.id==='volume-arrow');
   assert.equal(volumeArrow.type,'image');
-  assert.deepEqual([volumeArrow.x,volumeArrow.y,volumeArrow.w,volumeArrow.h],[70,470,150,150]);
+  assert.deepEqual([volumeArrow.x,volumeArrow.y,volumeArrow.w,volumeArrow.h],[265,110,150,150]);
   assert.ok(volumeArrow.src.startsWith('data:image/png;base64,'));
   assert.notEqual(volumeArrow.src,arrow.src);
   const volumeLabel=idleBoard.objects.find(o=>o.id==='volume-label');
-  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',20,628,200,24,'#446C89','+/-音量ボタン']);
+  assert.deepEqual([volumeLabel.type,volumeLabel.x,volumeLabel.y,volumeLabel.w,volumeLabel.h,volumeLabel.color,volumeLabel.text],['text',300,94,200,24,'#446C89','+/-音量ボタン']);
   const micLabel=idleBoard.objects.find(o=>o.id==='mic-label');
   assert.deepEqual([micLabel.type,micLabel.x,micLabel.y,micLabel.w,micLabel.h,micLabel.color,micLabel.text],['text',1048,628,140,24,'#446C89','マイク']);
   for(const a of [arrow,volumeArrow]){
