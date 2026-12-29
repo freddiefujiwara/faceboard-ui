@@ -41,7 +41,7 @@ test('approved initial and speaking boards retain schema 2 animations', async()=
   const {idleBoard,speakingBoard,initialBoardForState}=await import('../src/index.mjs');
   assert.equal(idleBoard.schema,2);
   assert.equal(speakingBoard.schema,2);
-  assert.equal(idleBoard.objects.length,15);
+  assert.equal(idleBoard.objects.length,16);
   assert.equal(idleBoard.objects.find(o=>o.id==='left-eye').animation.iterations,'infinite');
   assert.equal(initialBoardForState('speaking'),speakingBoard);
   assert.equal(initialBoardForState('idle'),idleBoard);
@@ -77,4 +77,18 @@ test('speaking avatar uses the approved face, not a second design',async()=>{
     assert.ok(object.x>=0&&object.y>=0&&object.x+object.w<=1200&&object.y+object.h<=675);
   }
   assert.equal(speakingAvatarBoard.objects.find(o=>o.id==='mouth').animation.iterations,'infinite');
+});
+
+test('idle board tells the user to press the mic button, with a curved arrow',async()=>{
+  const {idleBoard,speakingBoard}=await import('../src/initial-boards.mjs');
+  const headline=idleBoard.objects.find(o=>o.id==='headline');
+  assert.equal(headline.text,'マイクボタンを押してください');
+  assert.equal(headline.x,337);
+  assert.equal(headline.w,571);
+  assert.equal(idleBoard.objects.find(o=>o.id==='hint').text,'押してから「今日の予定は？」と聞いてみてください');
+  const arrow=idleBoard.objects.find(o=>o.id==='mic-arrow');
+  assert.equal(arrow.type,'image');
+  assert.deepEqual([arrow.x,arrow.y,arrow.w,arrow.h],[980,470,150,150]);
+  assert.ok(arrow.src.startsWith('data:image/png;base64,'));
+  assert.equal(speakingBoard.objects.find(o=>o.id==='hint').text,'そのままお話しください');
 });
