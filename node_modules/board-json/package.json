@@ -1,0 +1,35 @@
+{
+  "name": "board-json",
+  "version": "1.0.0",
+  "description": "Dependency-free Board JSON validation and Canvas rendering for static and animated boards",
+  "type": "module",
+  "exports": {
+    ".": {
+      "types": "./src/index.d.mts",
+      "import": "./src/index.mjs",
+      "default": "./src/index.mjs"
+    }
+  },
+  "types": "./src/index.d.mts",
+  "files": [
+    "src/*.mjs",
+    "src/index.d.mts",
+    "docs/*.md"
+  ],
+  "engines": {
+    "node": ">=24"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/freddiefujiwara/board-json.git"
+  },
+  "homepage": "https://github.com/freddiefujiwara/board-json#readme",
+  "bugs": {
+    "url": "https://github.com/freddiefujiwara/board-json/issues"
+  },
+  "private": false,
+  "license": "MIT",
+  "publishConfig": {
+    "access": "public"
+  }
+}
