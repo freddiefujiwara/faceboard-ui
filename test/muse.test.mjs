@@ -33,3 +33,27 @@ test('weather questions select the display tool without a screen request',()=>{
   assert.match(command.description,/Do not invent values/);
   assert.match(command.description,/audio only/);
 });
+
+test('all six deterministic builders are advertised to Muse with simple routing descriptions',async()=>{
+  const {makeMuseCommands}=await import('../src/index.mjs');
+  const specs=makeMuseCommands({executable:'/usr/local/bin/faceboard-ui'});
+  assert.deepEqual(Object.keys(specs),tools.map(t=>'faceboard.'+t.name));
+  assert.equal(Object.keys(specs).length,6);
+  for(const tool of tools){
+    const spec=specs['faceboard.'+tool.name];
+    assert.deepEqual(spec.exec,['/usr/local/bin/faceboard-ui',tool.name,'--port','2525']);
+    assert.equal(spec.description,tool.description);
+    assert.match(spec.description,/actual facts first/i);
+    assert.match(spec.description,/audio only/i);
+    assert.deepEqual(Object.keys(spec.required),tool.parameters.required);
+    for(const parameter of [...Object.values(spec.required),...Object.values(spec.optional)]){
+      assert.ok(['string','number','integer','boolean','array','object'].includes(parameter.type));
+      assert.ok(parameter.description);
+    }
+  }
+  assert.match(specs['faceboard.show_table'].description,/business hours/);
+  assert.match(specs['faceboard.show_table'].description,/instead of drawing plain text/);
+  const result=spawnSync(process.execPath,['bin/faceboard-ui.mjs','muse_commands','--exec','/usr/local/bin/faceboard-ui'],{encoding:'utf8'});
+  assert.equal(result.status,0,result.stderr);
+  assert.deepEqual(JSON.parse(result.stdout),specs);
+});

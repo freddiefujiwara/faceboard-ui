@@ -135,3 +135,35 @@ test('idle board labels the volume and mic buttons, with curved arrows',async()=
   assert.equal(speakingBoard.objects.some(o=>o.id==='hint'||o.id==='headline'),false);
   assert.equal(speakingBoard.objects.some(o=>o.id==='state'||o.id==='state-dot'),false);
 });
+
+test('all six builders post a structured board, including text-only business hours',async()=>{
+  const schedule={title:'Holiday hours',columns:[{label:'Date',type:'text'},{label:'Shop',type:'text'},{label:'Hours',type:'text'}],rows:[['12/31','Specialty shops','10:00–19:00'],['1/1','Grocery','9:00–21:00']]};
+  const tasks=Array.from({length:9},(_,i)=>({label:'Task '+(i+1),owner:'QA',start:i,end:i+1,status:'pending',count:1}));
+  const cases={
+    show_kpi:input,
+    show_table:schedule,
+    show_comparison:{title:'Comparison',unit:'kg',items:[{label:'A',value:10},{label:'B',value:20}]},
+    show_time_series:{title:'Trend',heading:'Weight',unit:'kg',points:[{date:'2026-12-01',value:85},{date:'2026-12-02',value:84}],insights:['One kg less'],actions:['Keep measuring']},
+    show_process:{title:'Process',steps:[{title:'Check',detail:'Read data',highlight:false},{title:'Show',detail:'Render data',highlight:false}]},
+    show_gantt:{title:'Work',hours:12,now:1,tasks}
+  };
+  let screen;
+  const client={show:async value=>{screen=value;}};
+  for(const [name,data] of Object.entries(cases)){
+    const result=await runTool(name,data,{client});
+    assert.equal(result.ok,true);
+    assert.equal(result.tool,name);
+    assert.equal(screen.board.schema,1);
+    assert.equal(screen.layout,'content');
+    assert.ok(screen.board.objects.some(x=>x.type==='rect'));
+    if(name==='show_table'){
+      for(const row of schedule.rows)for(const value of row)assert.ok(screen.board.objects.some(o=>o.text===value));
+    }
+    if(name==='show_gantt'){
+      assert.equal(result.pages,2);assert.equal(result.page,1);
+      const second=await runTool(name,{...data,page:2},{client});
+      assert.equal(second.page,2);assert.ok(screen.board.objects.some(o=>o.text?.startsWith('Task 9 ')));
+      for(const page of [0,3,'2',1.5])await assert.rejects(runTool(name,{...data,page},{client}),/Page out of range/);
+    }
+  }
+});

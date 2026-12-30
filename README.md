@@ -26,6 +26,12 @@ should get real weather data, show the card, and explain the same data aloud.
 The user does not need to say "Faceboard". If the user asks for audio only,
 do not show a card.
 
+The six display tools use the Board JSON UI skills. Use the table for
+opening hours and schedules, comparison for categories, time series for
+trends, process for steps, Gantt for project progress, and KPI for key
+values. Get the facts first. During a Faceboard call, show the matching
+card and speak the answer, not a text-only reply on Muse.ai. If the user
+asks for audio only, do not show a card.
 The Muse command adapter and the real device test are separate steps.
 
 The approved Faceboard idle and speaking boards are also available as
@@ -61,7 +67,19 @@ your device.
 faceboard-ui muse_command --exec "$(command -v faceboard-ui)" > faceboard.show_kpi.json
 ```
 
-When the device owner is ready, install this JSON as
+Generate all six command files as a JSON map with:
+
+```sh
+faceboard-ui muse_commands --exec "$(command -v faceboard-ui)" > faceboard-commands.json
+```
+
+The map keys are the SDK command names. The owner installs each value
+as a separate command-name.json file in the existing SDK commands
+directory. Keep unrelated files and the existing pairing. Restart the
+SDK service only when idle so it advertises the new commands.
+The single-command form remains compatible with earlier installations.
+
+When the device owner is ready, install the single KPI JSON as
 `/etc/musegadget/commands.d/faceboard.show_kpi.json` and restart
 the Muse Gadget service. The owner must check the actual service and account.
 The command receives JSON on stdin. It shows the card and returns JSON on
